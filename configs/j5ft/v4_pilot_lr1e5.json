@@ -1,0 +1,14 @@
+{
+ "_comment": "Trial run of the v4 recipe, arm 'hi' = learning rate 1e-5 (the first run's 1.5e-5 lost MMLU-Pro; 3.5e-6 may be too slow for one pass) (DECISIONS 2026-11-29, trial with two learning rates in one session): the first 13.4% of ft-corpus-v4 in the trainer's own random order (about 3.5e7 rendered tokens, about 270 optimizer steps), from the untouched base, every setting of v4_main.json; the schedule (10% warm-up, cosine) spans the trial. The averaged weights use 0.99 here: at 0.999 the average would span the whole trial. v4_pilot.json is the same file with lr 3.5e-6 (same seed, same requests in the same order). Scored afterwards (scripts/colab/phase_v4.sh): the averaged and the raw weights of the end; the 50% snapshot is kept for a later look.",
+ "name": "ft29-v4-pilot-hi-seed0",
+ "seed": 0,
+ "model": {"wkv": "cuda"},
+ "render": {"layout": "auto"},
+ "data": {"requests": "data/pool-j5/ft-corpus-v4/core.jsonl", "epochs": 0.134, "window": 2000, "long_boost": 1, "solo_max_tokens": 2048, "solo_max_questions": 8,
+          "cap": {"share": 0.15, "sets": ["procedural-choices", "procedural-typed", "jev-distill-v3"], "reduce": []}},
+ "optim": {"lr": 1e-05, "warmup_frac": 0.1},
+ "loss": {"vocab_weight": 0.02, "vocab_target": "mixed"},
+ "ema": {"decay": 0.99},
+ "eval": {"at_start": true, "every_minutes": 90.0, "dev": {"file": "dev_seen.jsonl", "every": 12}, "sel": {"file": "heldout_sel.jsonl", "every": 4}},
+ "checkpoint": {"full_every_minutes": 60.0, "snapshots_at": [0.5], "final_state": true}
+}

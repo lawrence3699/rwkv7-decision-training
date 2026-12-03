@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rwkv7-decision-training"
+version = "0.1.0"
+description = "Training, evaluation and release code of the RWKV7-Decision models (2.9B full fine-tune, 7.2B frozen-backbone output block)"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.6",
+  "transformers>=5.15,<6",
+  "huggingface-hub>=0.34",
+  "safetensors>=0.5",
+  "numpy>=1.26",
+  "jinja2>=3.1,<4",
+]
+
+[project.optional-dependencies]
+train = ["bitsandbytes>=0.45"]          # 8-bit AdamW of the full fine-tune (CUDA only)
+data = ["pyarrow>=15", "pandas>=2.1", "tokenizers>=0.21", "scipy>=1.12"]
+serve = ["fastapi>=0.110", "uvicorn>=0.29"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["j5ft*", "j5head*", "macjev*"]
+
+[tool.setuptools.package-data]
+j5ft = ["cuda/*.cu", "cuda/*.cpp"]
+j5head = ["*.json"]

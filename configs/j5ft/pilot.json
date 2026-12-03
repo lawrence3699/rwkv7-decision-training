@@ -1,0 +1,38 @@
+{
+ "_comment": "Step 2: one pass over the 1/10 corpus (mini.jsonl; with second option orders about 42M tokens, about 320 optimizer steps). Settings of docs/J5_2.9B_全量微调实施方案_2026-11-27.md section 3. The averaged weights use 0.99 here: at 0.999 the average would span the whole 320-step run. Snapshots of the raw weights at 25 / 50 / 100% are scored on the rebuilt Decision Index reasoning sample afterwards (report only).",
+ "name": "ft29-pilot-seed0",
+ "seed": 0,
+ "data": {
+  "requests": "data/pool-j5/head-corpus-v3/mini.jsonl",
+  "stats": "configs/j5ft/stats_mini.json",
+  "epochs": 1.0,
+  "window": 2000
+ },
+ "ema": {
+  "decay": 0.99
+ },
+ "eval": {
+  "at_start": true,
+  "every_minutes": 90.0,
+  "dev": {
+   "file": "dev_seen.jsonl",
+   "every": 12
+  },
+  "sel": {
+   "file": "heldout_sel.jsonl",
+   "every": 4
+  }
+ },
+ "checkpoint": {
+  "full_every_minutes": 60.0,
+  "snapshots_at": [
+   0.25,
+   0.5,
+   1.0
+  ],
+  "final_state": true
+ },
+ "model": {
+  "wkv": "cuda"
+ }
+}

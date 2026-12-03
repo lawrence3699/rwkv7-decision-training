@@ -1,0 +1,38 @@
+{
+ "_comment": "Step 3, tier A: half a pass over the full corpus (core.jsonl). Settings of docs/J5_2.9B_全量微调实施方案_2026-11-27.md section 3; batch sizes are the plan's defaults until step 1 has measured memory. A session ends itself with --stop-after-minutes and the same command continues from the saved state.",
+ "name": "ft29-main-a-seed0",
+ "seed": 0,
+ "data": {
+  "requests": "data/pool-j5/head-corpus-v3/core.jsonl",
+  "stats": "configs/j5ft/stats_core.json",
+  "epochs": 0.5,
+  "window": 2000
+ },
+ "ema": {
+  "decay": 0.999
+ },
+ "eval": {
+  "at_start": true,
+  "every_minutes": 90.0,
+  "dev": {
+   "file": "dev_seen.jsonl",
+   "every": 12
+  },
+  "sel": {
+   "file": "heldout_sel.jsonl",
+   "every": 4
+  }
+ },
+ "checkpoint": {
+  "full_every_minutes": 30.0,
+  "snapshots_at": [
+   0.5,
+   0.75,
+   1.0
+  ],
+  "final_state": true
+ },
+ "model": {
+  "wkv": "cuda"
+ }
+}

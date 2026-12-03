@@ -1,0 +1,14 @@
+{
+ "_comment": "Second full fine-tune of RWKV7-G1l 2.9B, from the untouched base (DECISIONS 2026-11-29): one pass over ft-corpus-v4 (about 2.6e8 rendered tokens, about 2,000 optimizer steps). Against the first run (main_b.json): learning rate 1.5e-5 -> 3.5e-6 with 10% warm-up instead of 3%; the full-vocabulary term at 0.02 with the restricted term's target (teacher distribution + smoothed gold) instead of 0.1 with the bare gold label; materials of at most 1,024 tokens are read twice (render.layout = auto: the same rule in training, evaluation and serving); the corpus is thinned in the file, so nothing is capped here and long materials are not doubled. Raw-weight snapshots at 70 / 80 / 90 / 100% are averaged into one more candidate by finalize_ft.py (--average p070,p080,p090,p100); the ones at 25 / 50% are for the report-only readings on the rebuilt Decision Index samples. Averaged weights: decay 0.995 (the user, 2026-11-30, before the start: at 0.999 the average would trail about 1,000 of the run's 2,000 steps; at 0.995 about 200, a tenth of the run. The trial used 0.99 over its 271 steps).",
+ "name": "ft29-v4-main-seed0",
+ "seed": 0,
+ "model": {"wkv": "cuda"},
+ "render": {"layout": "auto"},
+ "data": {"requests": "data/pool-j5/ft-corpus-v4/core.jsonl", "epochs": 1.0, "window": 2000, "long_boost": 1, "solo_max_tokens": 2048, "solo_max_questions": 8,
+          "cap": {"share": 0.15, "sets": ["procedural-choices", "procedural-typed", "jev-distill-v3"], "reduce": []}},
+ "optim": {"lr": 3.5e-06, "warmup_frac": 0.1},
+ "loss": {"vocab_weight": 0.02, "vocab_target": "mixed"},
+ "ema": {"decay": 0.995},
+ "eval": {"at_start": true, "every_minutes": 120.0, "dev": {"file": "dev_seen.jsonl", "every": 24}, "sel": {"file": "heldout_sel.jsonl", "every": 8}},
+ "checkpoint": {"full_every_minutes": 60.0, "snapshots_at": [0.25, 0.5, 0.7, 0.8, 0.9, 1.0], "final_state": true}
+}

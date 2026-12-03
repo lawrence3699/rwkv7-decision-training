@@ -1,0 +1,22 @@
+{
+ "_comment": "Mix test after the pause of the B run at 26% (2026-11-28, DECISIONS of that day): a BRANCH of runs/ft29-main-b (its saved state at step 948: weights, averaged weights, optimizer) that reads data/pool-j5/mixtest-v1/mixtest.jsonl once: 19.66M tokens, about 150 optimizer steps, half of them maths / knowledge / code questions from the gated pool (scripts/j5/ft/build_mixtest.py), half the part of core.jsonl the B run had not reached. The file is already thinned as the B run thins the procedural sets, so the cap is off here. Constant learning rate 1.25e-5 (the B run's schedule goes from 1.29e-5 to 1.22e-5 over the same stretch). Averaged weights with 0.99: at the B run's 0.999 the average would still be 86% from before the branch after 150 steps; at 0.99 it is 22%. Windows of 3,200 requests keep a window at about 1.16M tokens as in the B run. One evaluation on our own splits at the end; snap/last-raw and snap/last-ema are scored on the rebuilt Decision Index reasoning sample afterwards (scripts/colab/phase_mixtest.sh, report only).",
+ "name": "ft29-mixtest-seed0",
+ "seed": 0,
+ "init_from": "runs/ft29-main-b",
+ "data": {
+  "requests": "data/pool-j5/mixtest-v1/mixtest.jsonl",
+  "epochs": 1.0,
+  "window": 3200,
+  "cap": {"share": 0.15, "sets": ["procedural-choices", "procedural-typed", "jev-distill-v3"], "reduce": []}
+ },
+ "optim": {"lr": 1.25e-05, "warmup_frac": 0.0, "min_lr_frac": 1.0},
+ "ema": {"decay": 0.99},
+ "eval": {
+  "at_start": false,
+  "every_minutes": 100000.0,
+  "dev": {"file": "dev_seen.jsonl", "every": 24},
+  "sel": {"file": "heldout_sel.jsonl", "every": 8}
+ },
+ "checkpoint": {"full_every_minutes": 60.0, "snapshots_at": [], "final_state": true},
+ "model": {"wkv": "cuda"}
+}

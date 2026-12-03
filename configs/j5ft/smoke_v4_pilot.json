@@ -1,0 +1,18 @@
+{
+ "_comment": "CPU dry run of scripts/colab/phase_v4.sh with the tiny random model: the first 240 requests of ft-corpus-v4 through the real trainer with every v4 setting. Says nothing about the real model.",
+ "name": "ft-smoke-v4-pilot",
+ "seed": 0,
+ "deterministic": true,
+ "model": {"amp": false, "gradient_checkpointing": true, "fork": true},
+ "render": {"layout": "auto", "max_tokens": 3000},
+ "data": {"requests": "data/pool-j5/ft-corpus-v4/core.jsonl", "epochs": 1.0, "window": 24, "limit_requests": 240, "long_boost": 1,
+          "solo_max_tokens": 2048, "solo_max_questions": 8,
+          "cap": {"share": 0.15, "sets": ["procedural-choices", "procedural-typed", "jev-distill-v3"], "reduce": []}},
+ "batching": {"micro_tokens": 4096, "ans_tokens": 4096, "max_seqs": 64, "step_tokens": 6000},
+ "optim": {"kind": "adamw", "lr": 0.001, "warmup_frac": 0.1},
+ "loss": {"vocab_weight": 0.02, "vocab_target": "mixed"},
+ "ema": {"decay": 0.9},
+ "eval": {"at_start": true, "every_minutes": 1e-06, "dev": {"file": "dev_seen.jsonl", "every": 150}, "sel": {"file": "heldout_sel.jsonl", "every": 60},
+          "max_pre_tokens": 16000, "max_ans_tokens": 8000},
+ "checkpoint": {"full_every_minutes": 0.0, "snapshots_at": [0.5], "final_state": true, "free_reserve_gb": 1.0}
+}

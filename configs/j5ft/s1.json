@@ -1,0 +1,34 @@
+{
+ "_comment": "Step 1 on the real 2.9B model: about 24 optimizer steps on the first 6,000 requests of the 1/10 corpus. The phase script runs it once with --max-windows 1 (state saved, status deadline) and once more (resume): the loss must fall and the resumed run must continue where the first one stopped. Nothing from this run is kept.",
+ "name": "ft29-s1",
+ "seed": 0,
+ "data": {
+  "requests": "data/pool-j5/head-corpus-v3/mini.jsonl",
+  "stats": "configs/j5ft/stats_mini.json",
+  "epochs": 1.0,
+  "window": 2000,
+  "limit_requests": 6000
+ },
+ "ema": {
+  "decay": 0.9
+ },
+ "eval": {
+  "every_minutes": 0,
+  "dev": {
+   "file": "dev_seen.jsonl",
+   "every": 12
+  },
+  "sel": {
+   "file": "heldout_sel.jsonl",
+   "every": 4
+  }
+ },
+ "checkpoint": {
+  "full_every_minutes": 0.0,
+  "snapshots_at": [],
+  "final_state": false
+ },
+ "model": {
+  "wkv": "cuda"
+ }
+}

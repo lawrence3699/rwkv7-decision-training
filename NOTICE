@@ -1,0 +1,26 @@
+rwkv7-decision-training
+Copyright 2026 the RWKV7-Decision authors (RWKV-Agent-Lab)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository contains code only. It contains no training data, no evaluation questions and no model weights.
+
+Third parties referred to by the code
+- RWKV-7 "G1l" base models (RWKV/RWKV7-G1l-2.9B-20261031, RWKV/RWKV7-G1l-7.2B-20261031), Apache-2.0, by the RWKV
+  project. Their official modelling code is downloaded at run time (or copied into a local `rwkv7_ref/` folder for
+  the CPU tests); it is not vendored here. `scripts/release/gguf/rwkv_vocab_v20230424.txt` is the RWKV World
+  vocabulary file, Apache-2.0, from the RWKV project.
+- `src/j5ft/cuda/wkv7s.cu` follows the structure of the RWKV-LM training kernel (Apache-2.0) and adds the initial
+  state, final state and the gradients through both.
+- Decision Index (github.com/apolinario/decision-index): the engine interface `decision_index.engines.Engine`
+  implemented by `src/j5head/di_engine.py` and `src/j5ft/di_engine.py`. The kit is not vendored. None of the
+  Decision Index suite rows are in this repository, and the training data of the released models was deduplicated
+  against the public suite line by line (`leak_check` in `scripts/j5/head/build_head_corpus_v3.py`).
+- TypeSafe Jev: the released 2.9B model was trained with soft labels distilled from TypeSafe Jev 1.14 via its public
+  API (`scripts/j5/ft/jev_soft_v4.py`); this is optional in the recipe (set no TYPESAFE_API_KEY and the corpus is
+  hard-labelled). Part of the ingested third-party corpus (ericlewis/jev-distill-corpus-v3-typed-decisions, upstream
+  SargeDev) carries Jev 1.13 answers as labels. This project is not affiliated with TypeSafe AI.
+- llama.cpp (MIT) is used, unmodified, by the GGUF release scripts; `scripts/release/gguf/rwkv7_score.cpp` is our own
+  scorer linked against it.
+
+Parts of this code were written with AI coding assistants (Claude Code).

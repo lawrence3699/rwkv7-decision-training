@@ -1,0 +1,17 @@
+{
+ "_comment": "CPU flow test of the v4 recipe with the tiny random model (CFG=configs/j5ft/smoke_v4.json MARKS='p070 p080 p090 p100' AVG=p070,p080,p090,p100 LAYOUT=auto scripts/j5/ft/smoke_ft_tiny.sh <ref>): the auto layout rule, the mixed full-vocabulary target, 10% warm-up, four late snapshots and their average. Says nothing about the real model.",
+ "name": "ft-smoke-v4",
+ "seed": 0,
+ "deterministic": true,
+ "model": {"amp": false, "gradient_checkpointing": true, "fork": true},
+ "render": {"layout": "auto", "max_tokens": 3000},
+ "data": {"requests": "data/pool-j5/head-corpus-v3/mini.jsonl", "stats": "configs/j5ft/stats_mini.json", "epochs": 1.0,
+          "window": 24, "limit_requests": 240, "solo_max_tokens": 600, "solo_max_questions": 3},
+ "batching": {"micro_tokens": 4096, "ans_tokens": 4096, "max_seqs": 64, "step_tokens": 6000},
+ "optim": {"kind": "adamw", "lr": 0.001, "warmup_frac": 0.1},
+ "loss": {"vocab_weight": 0.02, "vocab_target": "mixed"},
+ "ema": {"decay": 0.9},
+ "eval": {"every_minutes": 1e-06, "dev": {"file": "dev_seen.jsonl", "every": 150}, "sel": {"file": "heldout_sel.jsonl", "every": 60},
+          "max_pre_tokens": 16000, "max_ans_tokens": 8000},
+ "checkpoint": {"full_every_minutes": 0.0, "snapshots_at": [0.7, 0.8, 0.9, 1.0], "free_reserve_gb": 1.0}
+}

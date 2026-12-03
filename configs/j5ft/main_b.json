@@ -1,0 +1,41 @@
+{
+ "_comment": "Step 3, tier B: one full pass over the full corpus (core.jsonl), 473.8M tokens, about 3,615 optimizer steps. Settings of docs/J5_2.9B_全量微调实施方案_2026-11-27.md section 3 with what step 1 measured (2026-11-27): the CUDA WKV kernel, 8,192-token micro-batches (peak 65 GB). A session ends itself with --stop-after-minutes and the same command continues from the saved state. Evaluation every 2 hours on smaller parts of dev / held-out half 1 (one evaluation of raw + averaged weights costs minutes); full state every hour (90 s each, uploaded by scripts/colab/vm_ckpt_sync.py); raw-weight snapshots at 5 / 10 / 25 / 50 / 75 / 100% are scored on the rebuilt Decision Index reasoning sample while training goes on (report only).",
+ "name": "ft29-main-b-seed0",
+ "seed": 0,
+ "data": {
+  "requests": "data/pool-j5/head-corpus-v3/core.jsonl",
+  "stats": "configs/j5ft/stats_core.json",
+  "epochs": 1.0,
+  "window": 2000
+ },
+ "ema": {
+  "decay": 0.999
+ },
+ "eval": {
+  "at_start": true,
+  "every_minutes": 120.0,
+  "dev": {
+   "file": "dev_seen.jsonl",
+   "every": 24
+  },
+  "sel": {
+   "file": "heldout_sel.jsonl",
+   "every": 8
+  }
+ },
+ "checkpoint": {
+  "full_every_minutes": 60.0,
+  "snapshots_at": [
+   0.05,
+   0.1,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "final_state": true
+ },
+ "model": {
+  "wkv": "cuda"
+ }
+}

@@ -1,0 +1,10 @@
+# local-only folders: the Decision Index kit clone, corpora, run results, logs, the virtual environment
+di/
+data/
+runs/
+logs/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store

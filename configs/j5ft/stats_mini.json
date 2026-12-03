@@ -1,0 +1,54 @@
+{
+ "file": "mini.jsonl",
+ "bytes": 167618773,
+ "requests": 78175,
+ "long_from": 4096,
+ "tokens_total": 27368341,
+ "tokens_long": 1140756,
+ "two_option_questions": 51500,
+ "other_reorderable_questions": 48099,
+ "tokens": {
+  "base": {
+   "short": 7655623,
+   "long": 1106231,
+   "requests": 14302,
+   "questions": 21509
+  },
+  "decision-mix-large": {
+   "short": 6882363,
+   "long": 0,
+   "requests": 25796,
+   "questions": 37363
+  },
+  "jev-distill-v3": {
+   "short": 1222918,
+   "long": 0,
+   "requests": 4412,
+   "questions": 11227
+  },
+  "lemon-mix": {
+   "short": 4235056,
+   "long": 34525,
+   "requests": 21503,
+   "questions": 23057
+  },
+  "mixed": {
+   "short": 27011,
+   "long": 0,
+   "requests": 198,
+   "questions": 462
+  },
+  "procedural-choices": {
+   "short": 4927101,
+   "long": 0,
+   "requests": 9680,
+   "questions": 9680
+  },
+  "procedural-typed": {
+   "short": 1277513,
+   "long": 0,
+   "requests": 2284,
+   "questions": 6303
+  }
+ }
+}

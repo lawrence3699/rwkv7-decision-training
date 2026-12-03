@@ -1,0 +1,14 @@
+{
+ "_comment": "Checks of the v4 trial run with two learning rates in one session (scripts/j5/ft/v4_pilot_report.py). FIXED 2026-11-29 after the user's answer and before the Colab session (DECISIONS.md, same day); not changed afterwards. Per arm, 1 (MMLU-Pro), 3 (estimate above the untrained model), 4 (unseen tasks) and 5 (healthy, affordable) decide whether the arm may go to the full run; of the arms that pass, the higher estimate goes; when none passes the plan stops. The estimate against the first run (estimate_ref) is shown, not a check. The 'look' lines do not stop the plan; the same-skill probe is a report only.",
+ "arms": {"lo": 3.5e-06, "hi": 1e-05},
+ "mmlu_pro_max_drop_points": 2.0,
+ "estimate_ref": "main-b-ema-s398-2o",
+ "gate_min_gain_points": 3.0,
+ "max_main_credits": 400,
+ "main_tokens": 262560279,
+ "credits_per_hour": 10.99,
+ "main_overhead_factor": 1.12,
+ "main_overhead_credits": 20,
+ "min_order_agreement": 0.85,
+ "weak_three_max_drop_rows": 12
+}
